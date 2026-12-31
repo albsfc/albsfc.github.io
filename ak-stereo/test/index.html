@@ -14,7 +14,37 @@
 .box{background:#14181f;border:1px solid #292f39;border-radius:15px;padding:18px;margin:16px 0}.track{display:flex;align-items:center;gap:15px;padding:11px 9px;border-top:1px solid #282e37;cursor:pointer}.track img{width:44px;height:44px;border-radius:7px}.track div{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.track b{font-size:12px;display:block;margin-top:4px;font-weight:400}.active{color:var(--m);background:#62f4cf08}.track button{padding:7px;background:none;border:none;color:#abb5c4}.track:hover{background:#ffffff08}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:12px;margin:15px 0}label{color:#99a6b6;font-size:12px}label>*{width:100%;margin-top:5px;height:40px;padding:6px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:white;color:black;border-radius:12px;padding:14px;z-index:500}#toast:empty,[hidden]{display:none!important}#show{position:fixed;inset:0;width:100%;height:100%;background:black;z-index:300}.full main{width:98%;max-width:300vh;margin:auto}.full{display:grid;align-content:center;min-height:100dvh}.full header,.full .box,.full #bar{display:none}.full .frame{padding:1%;margin:0;background:none;border:none}#leave{display:none}.full #leave{display:block;position:fixed;right:5px;top:4px;z-index:200;padding:5px}
 @media(max-width:680px){header{padding:10px;gap:5px}header svg{width:28px}header nav button{padding:8px 5px}header strong{font-size:14px}#bar select{width:100%}#bar{justify-content:center}#bar .space{display:none}button,select,nav button{padding:9px;font-size:12px}.frame{padding:6% 1%}main{margin:16px auto;width:97%}.box{padding:10px}.track{gap:8px}#bar small{display:none}.row{gap:6px}.edit .frame{overflow:auto}.edit #deck{min-width:720px;margin:8px}.track small{display:none}}
 </style>
-<style>#deck.circuits{background:repeating-linear-gradient(0deg,#fff1 0,transparent 1px,transparent 3px),linear-gradient(118deg,#393b38,#777672 28%,#424546 58%,#282928)!important;box-shadow:inset 0 .5cqw .38cqw #fff6,inset 0 -.6cqw .6cqw black,0 1cqw 2cqw #000b!important;--unit:1cqw}
+<style>#deck.turbo85 .switch85{background:linear-gradient(#303232,#191a19)!important}
+.switch85 .caption{display:none}
+.switch85 section{display:grid;width:90%;grid-template-columns:26% 1fr;align-items:center;justify-items:center;gap:.18cqw}
+.switch85 b,.switch85 small{font:900 1.32cqw Arial;letter-spacing:.08em;color:#eee5cd}
+.switch85 small{font:bold 1.14cqw monospace;color:#a69e90}
+.switch85 i{grid-row:span 2;display:block;width:3.7cqw;height:4.4cqw;background:linear-gradient(#0b0b0b,#373737);border:.27cqw solid #131313;border-radius:.55cqw;box-shadow:0 .1cqw #888;position:relative}
+.switch85 i:before{content:'';position:absolute;left:4%;top:42%;width:92%;height:58%;background:repeating-linear-gradient(#e7dfcb 0 .22cqw,#938e86 .23cqw .31cqw);box-shadow:0 .28cqw .14cqw #000;transition:top .1s}
+.switch85.thrown i:before{top:-2%}
+.switch85.thrown small{color:#88ff90;text-shadow:0 0 .5em #24ff45}
+#deck.turbo85 [data-tc=jump]{background:repeating-linear-gradient(120deg,#111 0 6px,#d59c29 6px 12px) right/6% 100% no-repeat,linear-gradient(#ad291a,#560a08)!important}
+[data-tc=jump] i:before{top:8%;height:78%;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff7ae,#ff7619 50%,#ac3011 75%)}
+[data-tc=jump] small{color:#ffcb67}
+#deck.night85{filter:brightness(.52) saturate(1.2)}
+.night85 .readout,.night85 .fmTile.tuned{filter:brightness(140%)!important}
+.cass85{display:none}
+.tape85 [data-tc=clock] :is(.digits,.tape){display:none}
+.tape85 .cass85{display:flex;align-items:center;justify-content:space-evenly;position:absolute;inset:7% 3%;border:.22cqw solid #474237;border-radius:.5cqw;background:linear-gradient(#d6caa6 0 23%,#cf4c26 23% 31%,#db892a 31% 39%,#ebbb4a 39% 47%,#232321 47% 100%);box-shadow:inset 0 0 .5cqw #000}
+.cass85 b,.cass85 strong{font:900 calc(2.1 * var(--unit)) monospace;color:#f3dfbb;background:#21211f;padding:.15em}
+.cass85 i{display:block;width:calc(6.2 * var(--unit));aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#121212 0 19%,transparent 20% 38%,#e7dfc9 39% 48%,#201c1a 49% 64%,#080808 65%),repeating-conic-gradient(#111 0 30deg,#ddd6bc 30deg 60deg);box-shadow:0 0 0 .18cqw #7b7569;animation:reel85 2s linear infinite paused}
+.playing85 .cass85 i{animation-play-state:running}
+.cass85 section{width:44%;height:66%;background:#191816;border:.25cqw solid #867e6f;display:grid;align-items:center;overflow:hidden}
+.cass85 span{font:calc(2.15 * var(--unit)) 'Dot Matrix',monospace;color:#ffce62;text-transform:uppercase}
+@keyframes reel85{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.cass85 i{animation:none}}
+@media(max-aspect-ratio:4/5){
+body:not(.studio) #deck.circuits.turbo85{aspect-ratio:1/1.86!important;width:min(100%,52dvh)!important}
+.switch85 i{width:5cqw;height:8cqw}
+.switch85 b,.switch85 small{font-size:1.72cqw;letter-spacing:0}
+}
+
+#deck.circuits{background:repeating-linear-gradient(0deg,#fff1 0,transparent 1px,transparent 3px),linear-gradient(118deg,#393b38,#777672 28%,#424546 58%,#282928)!important;box-shadow:inset 0 .5cqw .38cqw #fff6,inset 0 -.6cqw .6cqw black,0 1cqw 2cqw #000b!important;--unit:1cqw}
 .circuits .part[data-tc]{border-radius:.38cqw!important;background:linear-gradient(#464647,#181819)!important;box-shadow:0 .28cqw .15cqw #070707,0 0 0 .2cqw #111,inset 0 .13cqw .1cqw #ffffff75,inset 0 -.28cqw .1cqw #111!important;text-shadow:0 .08em #111!important}
 .circuits .part[data-tc]:active{translate:0 .16cqw}
 .circuits .readout .caption,.circuits .fmTile em{display:none}
@@ -705,8 +735,8 @@ if(o.type==='Browser')mount(n,o);else if(o.type==='Artwork')el('img',n).src=cove
 else if(['Spectrum','Visualiser'].includes(o.type))el('canvas',n)
 else {if(['Knob','Seek'].includes(o.type))el('i',n);el('div',n)}
 if(editing&&index===i){n.classList.add('selected');el('span',n).className='handle'}
-decorate(n,o);aeSetup(n,o);fmSetup(n,o);circuitSetup(n,o);if(o.type==="Browser"&&!editing)return;n.onpointerdown=e=>editing?movePart(e,n,o,i):drag(e,n,o,i);n.onclick=e=>{if(!editing&&(!n.moved||!e.detail))act(o)};n.onwheel=e=>{if(!editing&&o.action==='Volume'){e.preventDefault();vol(volume-Math.sign(e.deltaY)*.04)}}})
-deck.classList.toggle('circuits',!!D.circuit);aeBackground();synthScene();showPicked();paintGuides();tick()}
+decorate(n,o);aeSetup(n,o);fmSetup(n,o);circuitSetup(n,o);make85(n,o);if(o.type==="Browser"&&!editing)return;n.onpointerdown=e=>editing?movePart(e,n,o,i):drag(e,n,o,i);n.onclick=e=>{if(!editing&&(!n.moved||!e.detail))act(o)};n.onwheel=e=>{if(!editing&&o.action==='Volume'){e.preventDefault();vol(volume-Math.sign(e.deltaY)*.04)}}})
+deck.classList.toggle('turbo85',!!D.plus);deck.classList.toggle('night85',!!D.plus&&plusNight&&!editing);deck.classList.toggle('tape85',!!D.plus&&plusTape);deck.classList.toggle('circuits',!!D.circuit);aeBackground();synthScene();showPicked();paintGuides();tick()}
 function sameStream(a,b){if(!valid(b))return false;try{return new URL(a).href===new URL(b).href}catch{return false}}
 function tick(){tickPanes();let ratio=audio.currentTime/audio.duration||0;$('seek').value=ratio*1000;$('seek').disabled=!isFinite(audio.duration);$('play').textContent=audio.paused?'⏵ Play':'Ⅱ Pause'
 D.parts.forEach((o,i)=>{let n=$('deck').children[i],d=n.querySelector('div');if(o.type==='Browser')return;if(o.action==='Start / Stop'||o.action==='Switch'){let on=o.action==='Switch'?o.latch:started&&!audio.paused;n.style.backgroundColor=on?o.pressed:o.bg;n.setAttribute('aria-pressed',!!on);if(d)d.firstChild.textContent=on?(o.action==='Switch'?'ON':'STOP'):o.text||'OFF'}else if(d)d.firstChild.textContent=(editing&&!o.opacity?(o.name==='Hotspot'?o.action:o.name||o.action):'')+(o.symbol&&o.symbol!=='None'?o.symbol+' ':'')+value(o);if(o.type==='Knob')n.firstChild.style.transform='rotate('+(volume*270-135)+'deg)';if(o.type==='Seek')n.firstChild.style.width=ratio*100+'%';if(o.type==='Button'&&!D.aether)n.style.borderBottom=(o.action==='Repeat'&&repeat||o.action==='Shuffle'&&shuffle||o.action==='Mute'&&muted||o.action==='Link station'&&valid(o.url)&&sameStream(o.url,current.url)||o.action==='Preset '+(stations.indexOf(current)+1))?'0.28cqw solid currentColor':o.border?o.border/10+'cqw solid '+o.stroke:'none'});aeTick();fmTick()}
@@ -722,7 +752,7 @@ else if(o.action==='Seek'){let b=n.getBoundingClientRect();if(isFinite(audio.dur
 else if(Math.abs(dx)+Math.abs(dy)>2){n.moved=true;vol(v+(a.clientX-x-a.clientY+y)/160)}}
 if(!editing&&o.action==='Seek')move(e);n.onpointermove=move;n.onlostpointercapture=()=>{n.onpointermove=null;if(editing)fields()}}
 function vol(v){aeVolume=performance.now()+1400;aeWake();volume=clamp(v,0,1);audio.muted=muted=false;audio.volume=volume;tick()}
-function act(o){let a=o.action;
+function act(o){let a=o.action;if(flip85(a))return;
 if(a==='Recall station'){let t=stations.find(t=>t.url===lastFrequency&&t!==current);return t?start(t):step(-1)}
  if(a==='Aether library'){openMusic();return}
  if(a==='Aether albums'||a==='Aether radio'){aeOffset=0;aeMode=a==='Aether radio'?'radio':'albums'
@@ -802,7 +832,7 @@ function start(t,plain=false,keep=false,attempt=0){
  a.onwaiting=watchTune
  a.onerror=()=>{if(a.error)failed(['Audio error','Interrupted','Network error','Decode error','Stream unavailable'][a.error.code])}
  a.onended=()=>{if(!active())return;if(servers)return failed('Stream ended');repeat?start(t,false,true):step(1)}
- a.onplaying=()=>{if(!active())return;clearTimeout(tuneTimer);aeWake();if($('radioInfo'))$('radioInfo').hidden=true;$('status').textContent=(live?'On air · ':'Playing · ')+t.title}
+ a.onplaying=()=>{if(!active())return;clearTimeout(tuneTimer);aeWake();if(D.plus)tick();if($('radioInfo'))$('radioInfo').hidden=true;$('status').textContent=(live?'On air · ':'Playing · ')+t.title}
  a.onpause=()=>{if(active()&&a.paused&&!a.error&&a.readyState>=2){clearTimeout(tuneTimer);$('status').textContent='Paused'}}
  if(live)reportTune((attempt?'Backup '+attempt+' · ':'Connecting · ')+t.title)
  else $('status').textContent='Loading…'
@@ -931,9 +961,9 @@ function visualLab(){
  return {parts,stations:stations.map(clean),width:1600,height:880,bg:'#141b2c',bottom:'#090b17',texture:'Smooth',accent:'#8aeeff',photo:'',designName:'AK Visualiser Lab',round:32,thickness:1,rim:'#414b66'}
 }
 
-function themes(){let s=$('theme');s.replaceChildren();names.forEach((t,i)=>opt(s,t,i));opt(s,'AK Time Circuits • 85','tc');opt(s,'AK NIGHTRUN • 86','synth');opt(s,'AK AIR • Sydney','air');opt(s,'AK AETHER • 03','aether');opt(s,'Visualiser Lab','lab');opt(s,'Pioneer • Night Drive','night');opt(s,'AK Orbit • Touch','orbit');Object.keys(saved).forEach(t=>opt(s,'★ '+t,'@'+t))}
+function themes(){let s=$('theme');s.replaceChildren();names.forEach((t,i)=>opt(s,t,i));opt(s,'AK TC-85 • Turbo','turbo');opt(s,'AK Time Circuits • 85','tc');opt(s,'AK NIGHTRUN • 86','synth');opt(s,'AK AIR • Sydney','air');opt(s,'AK AETHER • 03','aether');opt(s,'Visualiser Lab','lab');opt(s,'Pioneer • Night Drive','night');opt(s,'AK Orbit • Touch','orbit');Object.keys(saved).forEach(t=>opt(s,'★ '+t,'@'+t))}
 function restore(d){if(!Array.isArray(d.parts)||d.parts.length>300||d.parts.some(o=>!types.includes(o.type)||(!actions.includes(o.action)&&!(/^Preset [1-9]\d*$/.test(o.action)&&Number(o.action.slice(7))<=d.stations?.length))||!tags.includes(o.tag)||!['x','y','w','h','size','opacity','glow','fill','light','radius'].every(k=>Number.isFinite(o[k]))||typeof o.text!=='string')||!Array.isArray(d.stations)||d.stations.length<1||d.stations.some(t=>(!valid(t.url)&&!t.filename)||typeof t.title!=='string')||d.photo&&!/^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(d.photo))throw Error();for(let o of d.parts)if(o.layout){let cfg=o.layout;if(!Array.isArray(cfg.views)||!cfg.views.length||!cfg.views[cfg.start]||cfg.views.some(v=>!Array.isArray(v.parts)||v.parts.length>300||v.parts.some(z=>!widgetTypes.includes(z.kind)||!['x','y','w','h','size','fill'].every(k=>Number.isFinite(z[k])))))throw Error()}D=structuredClone(d);for(let k of ["width","height"])if(!Number.isFinite(D[k])||D[k]<64||D[k]>16384)delete D[k];D.stations=D.stations.map(clean);index=-1;sync();update()}
-$('theme').onchange=e=>{remember();let v=e.target.value;if(v==='tc'){stop();cycle=0;current=stations[0];restore(tcDesign);return}if(v==='synth'){stop();cycle=0;current=stations[0];restore(synthDesign);return}if(v==='air'){stop();cycle=0;current=stations[0];restore(airDesign);return}if(v==='lab'){restore(visualLab());return}if(v==='aether'){restore(aetherDesign);return}if(v==='orbit'){restore(touchDeck);return}if(v==='night'){restore(nightDrive);return}if(v==='5'){dimensions(true);return}index=-1;if(v.startsWith('@'))restore(saved[v.slice(1)]);else{let st=D.stations;template(+v);D.stations=st;update()}}
+$('theme').onchange=e=>{remember();let v=e.target.value;if(v==='turbo'){stop();cycle=0;current=stations[0];restore(turboDesign);boot85();return}if(v==='tc'){stop();cycle=0;current=stations[0];restore(tcDesign);return}if(v==='synth'){stop();cycle=0;current=stations[0];restore(synthDesign);return}if(v==='air'){stop();cycle=0;current=stations[0];restore(airDesign);return}if(v==='lab'){restore(visualLab());return}if(v==='aether'){restore(aetherDesign);return}if(v==='orbit'){restore(touchDeck);return}if(v==='night'){restore(nightDrive);return}if(v==='5'){dimensions(true);return}index=-1;if(v.startsWith('@'))restore(saved[v.slice(1)]);else{let st=D.stations;template(+v);D.stations=st;update()}}
 bind('save',()=>{let name=prompt('Save design in this browser',D.designName);if(!name)return;if(Object.hasOwn(saved,name)&&!confirm('Replace saved design?'))return;try{let next={...saved,[name]:structuredClone(D)};localStorage.setItem('wss1',JSON.stringify(next));saved=next;themes();palette();$('theme').value='@'+name;say('Saved in Faceplate menu')}catch{say('Browser storage unavailable or full. Use Export.')}})
 bind('out',()=>file('Web-Stereo.json',JSON.stringify(D)))
 bind('load',()=>choose('.json',async f=>{try{remember();restore(JSON.parse(await f.text()));opt($('theme'),'Imported design','import');$('theme').value='import'}catch{say('Invalid stereo design')}}))
@@ -2085,7 +2115,7 @@ function fmTick(){
  for(let n of deck.querySelectorAll('.fmTile')){
  let active=+n.style.getPropertyValue('--slot')===i;n.classList.toggle('tuned',active);n.setAttribute('aria-pressed',active)
  }
- circuitTick(i,playing);if(!D.air)return
+ circuitTick(i,playing);update85(i,playing);if(!D.air)return
  let find=k=>deck.querySelector('[data-air="'+k+'"]')
  if(D.synth){let size=(current.title.length>10?5.9:8.6)+'cqw';if(deck.style.getPropertyValue('--nameSize')!==size)deck.style.setProperty('--nameSize',size)}
  if(find('play'))aeIcon(find('play'),!started||audio.paused?'play':'pause')
@@ -2222,6 +2252,86 @@ function circuitTick(i,playing){
  let b=deck.querySelector('[data-tc=power] .caption span');if(b)b.textContent=started&&!audio.paused?'Ⅱ   PAUSE':'►   PLAY'
 }
 
-const airDesign=fmDesign(),tcDesign=circuitDesign(),hasTC=new URLSearchParams(location.search).get("deck")==="circuits",synthDesign=nightRun(),hasSynth=new URLSearchParams(location.search).get('deck')==='nightrun'
-themes();restore(hasTC?tcDesign:hasSynth?synthDesign:airDesign);$('theme').value=hasTC?'tc':hasSynth?'synth':'air';edit(false);mobile(false);rows();setInterval(tick,250);requestAnimationFrame(animate)
+actions.push('Tape mode','Night lighting','Switch clicks','Time jump')
+let plusTape=false,plusNight=false,plusSound=true,plusEra=-1,plusBoot=0,clickCtx
+try{[plusTape,plusNight,plusSound]=JSON.parse(localStorage.getItem('ak85Switches'))||[false,false,true]}catch{}
+function plusDesign(){
+ let d=structuredClone(tcDesign)
+ d.plus=true;d.height=1000;d.designName='AK Time Circuits • Turbo'
+ for(let p of d.parts)if(p.y>=620)p.y+=120
+ for(let [i,[name,artist,url]] of [
+ ['Awesome 80s','181.FM','https://listen.181fm.com/181-awesome80s_128k.mp3'],
+ ['Star 90s','181.FM','https://listen.181fm.com/181-star90s_128k.mp3'],
+ ['2000er','laut.fm','https://stream.laut.fm/2000er']].entries())d.stations.push(clean({title:name,artist,url,pic:aeArt(i+1)}))
+ for(let [i,[key,name,action]] of [['tape','CASSETTE','Tape mode'],['dim','NIGHT','Night lighting'],['click','CLICKS','Switch clicks'],['jump','TIME TRAVEL','Time jump']].entries()){
+ let o=part('Button',56+375*i,609,360,101,name,action,'Text',23);defaults(o)
+ Object.assign(o,{key,name,glow:0,finish:'Flat',font:'Arial',weight:'900',switch85:true});d.parts.push(o)
+ }
+ return d
+}
+function boot85(){
+ if(!D.plus)return
+ plusBoot=matchMedia('(prefers-reduced-motion:reduce)').matches?0:performance.now()+1050
+ tick()
+}
+function clack(){
+ try{
+ let c=clickCtx??=new AudioContext();if(c.state==='suspended')c.resume()
+ for(let delay of [0,.04]){
+ let b=c.createBuffer(1,Math.floor(c.sampleRate*.032),c.sampleRate),s=c.createBufferSource(),v=b.getChannelData(0)
+ for(let j=0;j<v.length;j++){let t=j/c.sampleRate;v[j]=(.26*(Math.random()-.5)+.13*Math.sin(t*(delay?1870:3850)))*Math.exp(-t*176)}
+ s.buffer=b;s.connect(c.destination);s.start(c.currentTime+delay)
+ }
+ }catch{}
+}
+function flip85(a){
+ if(D?.plus){plusBoot=0;if(plusSound||a==='Switch clicks')clack()}
+ if(a==='Tape mode')plusTape=!plusTape
+ else if(a==='Night lighting')plusNight=!plusNight
+ else if(a==='Switch clicks')plusSound=!plusSound
+ else if(a==='Time jump'){
+ let bank=stations.slice(5,8)
+ if(!bank.length){say('Add decade stations in presets 6–8');return true}
+ plusEra=(plusEra+1)%bank.length
+ start(bank[plusEra]);return true
+ }else return false
+ try{localStorage.setItem('ak85Switches',JSON.stringify([plusTape,plusNight,plusSound]))}catch{}
+ tick();return true
+}
+function make85(n,o){
+ if(!D.plus)return
+ let k=o.key
+ if(o.switch85){
+ let j=['tape','dim','click','jump'].indexOf(k)
+ let box=[3+24*j,95,22,15];box.forEach((v,i)=>n.style.setProperty('--tc'+i,v+'cqw'))
+ n.classList.add('switch85')
+ let face=el('section',n);el('i',face);el('b',face,o.text);el('small',face)
+ }else if(k==='clock'){
+ let tape=el('section',n);tape.className='cass85'
+ tape.innerHTML='<b>A</b><i></i><section><span></span></section><i></i><strong>C60</strong>'
+ n.setAttribute('aria-label','Clock or cassette · fullscreen')
+ }else if(k.startsWith('key')||['left','menu','plate','full','right'].includes(k)){
+ n.style.setProperty('--tc1',(parseFloat(n.style.getPropertyValue('--tc1'))+18)+'cqw')
+ }
+}
+function update85(i,playing){
+ if(!D.plus)return
+ let boot=performance.now()<plusBoot&&!editing
+ deck.classList.toggle('night85',plusNight&&!editing)
+ deck.classList.toggle('playing85',playing)
+ deck.classList.toggle('tape85',plusTape&&!boot)
+ let tape=deck.querySelector('.cass85 span')
+ if(tape)tape.textContent=current.title
+ if(boot)for(let b of deck.querySelectorAll('.digits b'))b.textContent='8'.repeat(Math.min(b.textContent.length,10))
+ plusEra=i>=5&&i<8?i-5:-1
+ for(let n of deck.querySelectorAll('.switch85')){
+ let k=n.dataset.tc,on={dim:plusNight,click:plusSound,tape:plusTape,jump:i>=5&&i<8}[k]
+ n.classList.toggle('thrown',on)
+ let label=k==='jump'?(on?['1980s','1990s','2000s'][i-5]:'JUMP'):(on?'ON':'OFF')
+ n.querySelector('small').textContent=label;n.setAttribute('aria-pressed',String(on))
+ }
+}
+
+const airDesign=fmDesign(),tcDesign=circuitDesign(),turboDesign=plusDesign(),turbo=new URLSearchParams(location.search).get("deck")==="turbo",hasTC=new URLSearchParams(location.search).get("deck")==="circuits",synthDesign=nightRun(),hasSynth=new URLSearchParams(location.search).get('deck')==='nightrun'
+themes();restore(turbo?turboDesign:hasTC?tcDesign:hasSynth?synthDesign:airDesign);$('theme').value=turbo?'turbo':hasTC?'tc':hasSynth?'synth':'air';edit(false);mobile(false);rows();boot85();setInterval(tick,250);requestAnimationFrame(animate)
 </script></html>
