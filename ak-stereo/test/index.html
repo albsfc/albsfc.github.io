@@ -32,7 +32,7 @@ body{--m:#51c9ff;background:#090d13}header{padding:10px 14px;gap:8px;background:
 <section id=editbox class=box hidden><div class=row><small>Add component</small><select id=kind></select><button class=primary id=add>＋ Add</button><button id=photo>Import photo</button><button id=base>Background</button><span class=space></span><button id=undo>↶ Undo</button></div><hr style="border:1px solid #282e37;margin:16px 0"><div class=row><select id=layers></select><button id=copy>Duplicate</button><button id=up>Bring forward</button><button id=down>Send back</button><button id=del>Delete</button></div><div id=fields></div><b>Drag to move · Drag the white corner to resize · Use layers to select covered parts</b></section>
 <section class=box><div class=row style="margin-bottom:16px"><nav><button id=radio class=on>◉　Radio</button><button id=queue>♫　Playlist</button></nav><span class=space></span><button id=url>＋ Stream</button><button class=primary id=music>＋ Add music</button></div>
 <div class=row id=transport style="margin-bottom:16px"><button id=prev>⏴⏴</button><button id=play>⏵ Play</button><button id=next>⏵⏵</button><input id=seek type=range min=0 max=1000 value=0 style="flex:1;accent-color:var(--m)"><button id=viz>▥ Visualiser</button></div>
-<div id=list></div><div class=row style="margin-top:14px"><b id=status></b><span class=space></span><button id=m3u>Import M3U</button><button id=download>Export M3U</button></div></section></main><canvas hidden id=show title="Tap the top edge to close"></canvas><div id=toast></div>
+<div id=list></div><div class=row style="margin-top:14px"><b id=status></b><small>Radio 5.6</small><span class=space></span><button id=m3u>Import M3U</button><button id=download>Export M3U</button></div></section></main><canvas hidden id=show title="Tap the top edge to close"></canvas><div id=toast></div>
 <script>
 !function e(t){var r,i;r=this,i=function(){"use strict";function r(e,t){(null==t||t>e.length)&&(t=e.length);for(var r=0,i=Array(t);r<t;r++)i[r]=e[r];return i}function i(e,t,r,i,n,a,s){try{var o=e[a](s),l=o.value}catch(e){return void r(e)}o.done?t(l):Promise.resolve(l).then(i,n)}function n(e,t){for(var r=0;r<t.length;r++){var i=t[r];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,y(i.key),i)}}function a(e,t,r){return t&&n(e.prototype,t),r&&n(e,r),Object.defineProperty(e,"prototype",{writable:!1}),e}function s(e,t){var i="undefined"!=typeof Symbol&&e[Symbol.iterator]||e["@@iterator"];if(i)return(i=i.call(e)).next.bind(i);if(Array.isArray(e)||(i=function(e,t){if(e){if("string"==typeof e)return r(e,t);var i={}.toString.call(e).slice(8,-1);return"Object"===i&&e.constructor&&(i=e.constructor.name),"Map"===i||"Set"===i?Array.from(e):"Arguments"===i||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(i)?r(e,t):void 0}}(e))||t){i&&(e=i);var n=0;return function(){return n>=e.length?{done:!0}:{done:!1,value:e[n++]}}}throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}function o(e,t,r){return(t=y(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}function l(){return l=Object.assign?Object.assign.bind():function(e){for(var t=1;t<arguments.length;t++){var r=arguments[t];for(var i in r)({}).hasOwnProperty.call(r,i)&&(e[i]=r[i])}return e},l.apply(null,arguments)}function u(e){return u=Object.setPrototypeOf?Object.getPrototypeOf.bind():function(e){return e.__proto__||Object.getPrototypeOf(e)},u(e)}function d(e,t){e.prototype=Object.create(t.prototype),e.prototype.constructor=e,p(e,t)}function h(){try{var e=!Boolean.prototype.valueOf.call(Reflect.construct(Boolean,[],(function(){})))}catch(e){}return(h=function(){return!!e})()}function f(e,t){var r=Object.keys(e);if(Object.getOwnPropertySymbols){var i=Object.getOwnPropertySymbols(e);t&&(i=i.filter((function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable}))),r.push.apply(r,i)}return r}function c(e){for(var t=1;t<arguments.length;t++){var r=null!=arguments[t]?arguments[t]:{};t%2?f(Object(r),!0).forEach((function(t){o(e,t,r[t])})):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(r)):f(Object(r)).forEach((function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(r,t))}))}return e}function g(e,t){if(null==e)return{};var r={};for(var i in e)if({}.hasOwnProperty.call(e,i)){if(-1!==t.indexOf(i))continue;r[i]=e[i]}return r}function v(){
 /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
@@ -675,29 +675,82 @@ case 'Shuffle':shuffle=!shuffle;break
 case 'Repeat':repeat=!repeat;break}tick()}
 const valid=u=>/^https?:\/\//i.test(u)
 function step(d){let g=queueSet?.includes(current)?queueSet.filter(t=>tracks.includes(t)):group();start(g[(g.indexOf(current)+(shuffle?1+Math.floor(Math.random()*(g.length-1)):d)+g.length)%g.length]||stations[0],false,true)}
-function toggle(){if(!started)start(current,false,true);else if(audio.paused)audio.play().catch(()=>start(current));else audio.pause()}
+function toggle(){if(!started)start(current,false,true);else if(audio.paused){let token=session;audio.play().catch(()=>{if(token===session)start(current,false,true)})}else{clearTimeout(tuneTimer);audio.pause()}}
 function somaList(url){
  let hit=/^https:\/\/ice(?:1|5)\.somafm\.com\/(groovesalad|deepspaceone|dronezone|secretagent|defcon|beatblender)-128-mp3$/i.exec(url)
  if(!hit)return null
  let channel=hit[1].toLowerCase()
- return [5,['secretagent','defcon'].includes(channel)?6:2].map(i=>'https://ice'+i+'.somafm.com/'+channel+'-128-mp3')
+ return [5,['secretagent','defcon'].includes(channel)?6:2].map(i=>'https://ice'+i+'.somafm.com/'+channel+'-128-mp3').concat('https://ice'+(channel==='groovesalad'?4:2)+'.somafm.com/'+channel+'-64-aac')
 }
-let tuneTimer
-function stop(){clearTimeout(tuneTimer);liveTitle=liveArtist='';started=false;audio.pause();hls?.destroy();hls=null;source?.disconnect();source=null;analyser=null;audio.removeAttribute('src');audio.load()}
-function start(t,plain=false,keep=false,attempt=0){if(!t)return;if(!plain&&!keep)queueSet=null;let src=sourceURL(t),servers=somaList(src);if(servers)src=servers[attempt];if(!src){say('Reconnect local audio in Media & presets');return}stop();aeOffset=0;if(D.aether)aeMode=stations.includes(t)?'radio':t.filename&&folderKey(t)?'albums':aeMode;liveTitle=liveArtist='';current=t;started=true;isRadio=stations.includes(t);let a=audio=new Audio();a.volume=volume;a.muted=muted
-let live=valid(t.url),manifest=/\.m3u8(?:[?#]|$)/i.test(t.url)
-if(!plain&&window.AudioContext){ctx??=new AudioContext();ctx.resume();if(live)a.crossOrigin='anonymous';source=ctx.createMediaElementSource(a);analyser=ctx.createAnalyser();analyser.fftSize=1024;source.connect(analyser);analyser.connect(ctx.destination)}
-function failed(){
- if(a!==audio||!started)return
- clearTimeout(tuneTimer)
- if(servers&&attempt===0)return start(t,plain,true,1)
- if(live&&!plain&&!manifest)return start(t,true,true,0);if(hls){hls.destroy();hls=null}started=false;$('status').textContent='Playback failed · Check the URL, format or stream permissions';say('Unable to play '+t.title)}
-function watchTune(){if(servers&&a===audio&&started){clearTimeout(tuneTimer);tuneTimer=setTimeout(()=>{if(a===audio&&started&&a.readyState<3)failed()},9000)}}
-watchTune();a.onwaiting=watchTune
-a.onerror=failed;a.onended=()=>{if(a!==audio||!started)return;if(servers)return failed();repeat?start(t,false,true):step(1)};a.onplaying=()=>{if(a!==audio)return;clearTimeout(tuneTimer);aeWake();if(a===audio)$('status').textContent=(plain?'Playing · simulated spectrum':'Playing')+' — '+current.title};a.onpause=()=>{if(a===audio&&!a.error){clearTimeout(tuneTimer);$('status').textContent='Paused'}}
-$('status').textContent=(attempt?'Trying backup · ':'Loading · ')+t.title
-if(manifest&&!a.canPlayType('application/vnd.apple.mpegurl')&&Hls.isSupported()){hls=new Hls({enableWorker:false});hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)failed()});hls.on(Hls.Events.FRAG_PARSING_METADATA,timedTags);hls.loadSource(t.url);hls.attachMedia(a)}else a.src=src
-a.play().catch(e=>{if(a!==audio)return;if(e.name==='NotAllowedError'){clearTimeout(tuneTimer);$('status').textContent='Tap Play to resume';say('Press Play to begin')}else if(e.name!=='AbortError')failed()});draw();rows()}
+let tuneTimer,session=0
+const radioAudio=new Audio()
+radioAudio.setAttribute('playsinline','')
+radioAudio.preload='none'
+function reportTune(msg){
+ $('status').textContent=msg
+ let info=$('radioInfo')
+ if(!info){info=el('div',document.body);info.id='radioInfo';info.style.cssText='position:fixed;bottom:6%;left:50%;transform:translateX(-50%);z-index:2147483647;background:#101421f5;color:#effaff;border:1px solid #64fad6;border-radius:12px;padding:10px 15px;font:14px system-ui;max-width:88vw;width:max-content;text-align:center;pointer-events:none'}
+ let root=document.fullscreenElement||document.querySelector('dialog[open]:last-of-type')||document.querySelector('dialog[open]')||document.body
+ if(info.parentNode!==root)root.append(info)
+ info.textContent=msg;info.hidden=false;clearTimeout(info.timer);info.timer=setTimeout(()=>info.hidden=true,6500)
+}
+function stop(){
+ session++;clearTimeout(tuneTimer);if($('radioInfo'))$('radioInfo').hidden=true
+ liveTitle=liveArtist='';started=false
+ audio.onerror=audio.onended=audio.onplaying=audio.onpause=audio.onwaiting=null
+ audio.pause();hls?.destroy();hls=null;source?.disconnect();source=null;analyser=null
+ audio.removeAttribute('src');audio.load()
+}
+function start(t,plain=false,keep=false,attempt=0){
+ if(!t)return
+ if(!keep)queueSet=null
+ let src=sourceURL(t),servers=somaList(src)
+ if(servers)src=servers[attempt]
+ if(!src){say('Reconnect local audio in Media & presets');return}
+ stop();let token=session;aeOffset=0
+ if(D.aether)aeMode=stations.includes(t)?'radio':t.filename&&folderKey(t)?'albums':aeMode
+ current=t;started=true;isRadio=stations.includes(t)
+ let live=valid(src),manifest=/\.m3u8(?:[?#]|$)/i.test(src)
+ let a=audio=live?radioAudio:new Audio()
+ a.volume=volume;a.muted=muted
+ if(!live&&!plain&&window.AudioContext){
+ try{ctx??=new AudioContext();ctx.resume();source=ctx.createMediaElementSource(a);analyser=ctx.createAnalyser();analyser.fftSize=1024;source.connect(analyser);analyser.connect(ctx.destination)}
+ catch{return start(t,true,true)}
+ }
+ let active=()=>session===token&&started
+ function failed(reason){
+ if(!active())return
+ if(servers&&attempt+1<servers.length)return start(t,true,true,attempt+1)
+ stop();reportTune(t.title+' · '+reason+(live?' · '+new URL(src).hostname:''));tick()
+ }
+ function watchTune(){
+ if(!live||!active())return
+ clearTimeout(tuneTimer);tuneTimer=setTimeout(()=>{if(active()&&a.readyState<3)failed('Connection timed out')},servers?8000:22000)
+ }
+ a.onwaiting=watchTune
+ a.onerror=()=>{if(a.error)failed(['Audio error','Interrupted','Network error','Decode error','Stream unavailable'][a.error.code])}
+ a.onended=()=>{if(!active())return;if(servers)return failed('Stream ended');repeat?start(t,false,true):step(1)}
+ a.onplaying=()=>{if(!active())return;clearTimeout(tuneTimer);aeWake();if($('radioInfo'))$('radioInfo').hidden=true;$('status').textContent=(live?'On air · ':'Playing · ')+t.title}
+ a.onpause=()=>{if(active()&&a.paused&&!a.error&&a.readyState>=2){clearTimeout(tuneTimer);$('status').textContent='Paused'}}
+ if(live)reportTune((attempt?'Backup '+attempt+' · ':'Connecting · ')+t.title)
+ else $('status').textContent='Loading…'
+ function playNow(){
+ if(!active())return
+ a.play().catch(e=>{if(!active())return
+ if(e.name==='NotAllowedError'){clearTimeout(tuneTimer);reportTune('Tap Play to resume '+t.title)}
+ else if(e.name!=='AbortError')failed(e.name)})
+ }
+ watchTune()
+ if(manifest&&!a.canPlayType('application/vnd.apple.mpegurl')&&window.Hls?.isSupported()){
+ let player=hls=new Hls({enableWorker:false,lowLatencyMode:false})
+ player.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)failed(d.details+' '+(d.response?.code||''))})
+ player.on(Hls.Events.FRAG_PARSING_METADATA,timedTags)
+ player.on(Hls.Events.MEDIA_ATTACHED,()=>{if(active())player.loadSource(src)})
+ player.on(Hls.Events.MANIFEST_PARSED,()=>{if(active()&&a.paused)playNow()})
+ player.attachMedia(a);playNow()
+ }else{a.src=src;playNow()}
+ draw();rows()
+}
 function addStream(title,url){let t=tracks.find(t=>t.url===url);if(!t){t={title,url,artist:'Network stream'};tracks.push(t)}return t}
 function rows(){refreshPanes();let l=$('list');l.replaceChildren();$('radio').className=isRadio?'on':'';$('queue').className=isRadio?'':'on';if(!isRadio&&!tracks.length)el('p',l,'Add music files or a stream to start your playlist.')
 ;(isRadio?stations:tracks).forEach((t,i)=>{let r=el('div',l);r.className='track'+(t===current?' active':'');el('small',r,String(i+1).padStart(2,'0'));el('img',r).src=cover(t);let d=el('div',r,t.title);el('b',d,t.artist||'Local file');el('small',r,stations.includes(t)?'RADIO':valid(t.url)?'STREAM':t.ext);r.onclick=()=>start(t)
@@ -1234,9 +1287,16 @@ function paintGuides(moving=false){
  }))
 }
 types.push('Browser');library.unshift(['▤','Interactive LCD'])
-const pages=['Now','Albums','Playlists','Presets'],panes=new WeakMap(),big=$('musicWindow'),standalone={page:'Albums'}
+const pages=['Now','Albums','Playlists','Presets'],panes=new WeakMap(),big=$('musicWindow'),standalone={page:'Playlists'}
 let folderNames={},lists=[],queueSet=null,folderJob=0
 try{folderNames=JSON.parse(localStorage.getItem('akFolders')||'{}');lists=JSON.parse(localStorage.getItem('akLists')||'[]')}catch{}
+const auRadio=[["Blender Beats", "https://sa46.scastream.com.au/live/2blenderbeats_128.stream/playlist.m3u8"], ["RNB Fridays", "https://sa47.scastream.com.au/live/2rnbfridays_128.stream/playlist.m3u8"], ["2Day FM", "https://sa46.scastream.com.au/live/2day_128.stream/playlist.m3u8"], ["Dance Hits", "https://sa46.scastream.com.au/live/2dance_128.stream/playlist.m3u8"], ["OldSkool Hits", "https://sa46.scastream.com.au/live/2oldskool_128.stream/playlist.m3u8"]].map(([title,url],i)=>({...addStream(title,url),pic:covers[i],artist:'ALLRADIO'}))
+for(let t of auRadio)Object.assign(tracks.find(x=>x.url===t.url),t)
+if(!lists.some(l=>l.files?.length===auRadio.length&&auRadio.every(t=>l.files.includes(t.url)))&&!localStorageSafe()){
+ let name='ALLRADIO',i=1;while(lists.some(l=>l.name===name))name='ALLRADIO '+(++i)
+ lists.unshift({name,files:auRadio.map(idOf),builtIn:'au1'})
+}
+function localStorageSafe(){try{return localStorage.getItem('akHideRadio1')==='yes'}catch{return false}}
 function persist(){try{localStorage.setItem('akFolders',JSON.stringify(folderNames));localStorage.setItem('akLists',JSON.stringify(lists))}catch{say('Library changes will last this session only')}}
 function idOf(t){return t.filename||t.url}
 function playlist(name,arr){let base=name,n=2;while(lists.some(l=>l.name===name))name=base+' '+n++;let l={name,files:arr.map(idOf)};lists.push(l);persist();return l}
@@ -1609,7 +1669,7 @@ function mount(n,o,expanded=false,arrange=false){
  }else{
  button(bar,'‹ Playlists',()=>go('Playlists'));let set=l?resolveList(l):tracks
  if(set.length)button(bar,'⏵ Play',()=>play(set[0],set)).className='sel'
- if(l){button(bar,'＋ Songs',()=>{st.detail='*';render()});button(bar,'Delete',()=>{if(confirm('Delete playlist '+l.name+'?')){lists.splice(lists.indexOf(l),1);persist();go('Playlists')}});el('p',body,l.name+(set.length<l.files.length?' · Reconnect missing music in Albums':''))}
+ if(l){button(bar,'＋ Songs',()=>{st.detail='*';render()});button(bar,'Delete',()=>{if(confirm('Delete playlist '+l.name+'?')){if(l.builtIn==='au1')try{localStorage.setItem('akHideRadio1','yes')}catch{}lists.splice(lists.indexOf(l),1);persist();go('Playlists')}});el('p',body,l.name+(set.length<l.files.length?' · Reconnect missing music in Albums':''))}
  listTracks(set,l)}
  }
  body.scrollTop=scroll
